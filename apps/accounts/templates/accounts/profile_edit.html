@@ -1,0 +1,33 @@
+﻿{% extends "base.html" %}
+{% block title %}Редактирование профиля | {{ site_name }}{% endblock %}
+{% block content %}
+<section class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="form-shell">
+                <h1 class="h2 mb-4">Редактирование профиля</h1>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="row g-3">
+                        {% for field in user_form %}
+                            <div class="col-md-6">
+                                <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                                {{ field }}
+                                <div class="form-text text-danger">{{ field.errors|striptags }}</div>
+                            </div>
+                        {% endfor %}
+                        {% for field in profile_form %}
+                            <div class="col-md-6 {% if field.name == 'address' %}col-12{% endif %}">
+                                <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                                {{ field }}
+                                <div class="form-text text-danger">{{ field.errors|striptags }}</div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                    <button type="submit" class="btn btn-dark mt-4">Сохранить изменения</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

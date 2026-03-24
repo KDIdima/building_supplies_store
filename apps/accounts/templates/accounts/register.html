@@ -1,0 +1,25 @@
+﻿{% extends "base.html" %}
+{% block title %}Регистрация | {{ site_name }}{% endblock %}
+{% block content %}
+<section class="container py-5 auth-section">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="form-shell">
+                <h1 class="h2 mb-4">Регистрация пользователя</h1>
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form.non_field_errors }}
+                    {% for field in form %}
+                        <div class="mb-3">
+                            <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                            {{ field }}
+                            <div class="form-text text-danger">{{ field.errors|striptags }}</div>
+                        </div>
+                    {% endfor %}
+                    <button type="submit" class="btn btn-dark w-100">Создать аккаунт</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

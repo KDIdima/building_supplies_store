@@ -1,0 +1,46 @@
+﻿{% extends "base.html" %}
+{% block title %}Заказ #{{ order.id }} | {{ site_name }}{% endblock %}
+{% block content %}
+<section class="container py-5">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+            <span class="eyebrow">Детали заказа</span>
+            <h1 class="display-6 fw-bold mt-2 mb-0">Заказ #{{ order.id }}</h1>
+        </div>
+        <span class="badge text-bg-secondary fs-6">{{ order.get_status_display }}</span>
+    </div>
+    <div class="row g-4">
+        <div class="col-lg-5">
+            <div class="summary-card h-100">
+                <p><strong>Дата:</strong> {{ order.created_at|date:"d.m.Y H:i" }}</p>
+                <p><strong>Получатель:</strong> {{ order.customer_name }}</p>
+                <p><strong>Телефон:</strong> {{ order.phone }}</p>
+                <p><strong>Email:</strong> {{ order.email }}</p>
+                <p><strong>Адрес:</strong> {{ order.delivery_address }}</p>
+                <p class="mb-0"><strong>Комментарий:</strong> {{ order.comment|default:"-" }}</p>
+            </div>
+        </div>
+        <div class="col-lg-7">
+            <div class="summary-card h-100">
+                <h2 class="h4 mb-3">Товары в заказе</h2>
+                {% for item in order.items.all %}
+                    <div class="d-flex justify-content-between border-bottom py-3 gap-3">
+                        <div>
+                            <div class="fw-semibold">{{ item.product_name }}</div>
+                            <div class="small text-muted">Артикул: {{ item.sku }}</div>
+                        </div>
+                        <div class="text-end">
+                            <div>{{ item.quantity }} x {{ item.price }} ₽</div>
+                            <div class="fw-semibold">{{ item.total_price }} ₽</div>
+                        </div>
+                    </div>
+                {% endfor %}
+                <div class="d-flex justify-content-between mt-3 fw-bold">
+                    <span>Итоговая сумма</span>
+                    <span>{{ order.total_amount }} ₽</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

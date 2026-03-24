@@ -1,0 +1,106 @@
+﻿{% extends "base.html" %}
+{% block title %}Главная | {{ site_name }}{% endblock %}
+{% block content %}
+<section class="hero-section py-5">
+    <div class="container py-lg-5">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-6">
+                <span class="eyebrow">Материалы и оборудование для стройки</span>
+                <h1 class="display-4 fw-bold mt-3">Интернет-магазин строительных товаров для ремонта и профессиональных работ</h1>
+                <p class="lead text-muted mt-3">Каталог с актуальными остатками, понятной корзиной и оформлением заказа в несколько шагов.</p>
+                <div class="d-flex flex-wrap gap-3 mt-4">
+                    <a href="{% url 'catalog:product_list' %}" class="btn btn-dark btn-lg">Перейти в каталог</a>
+                    <a href="{% url 'core:about' %}" class="btn btn-outline-dark btn-lg">О магазине</a>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="hero-panel p-4 p-lg-5">
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <div class="metric-card">
+                                <div class="metric-value">8+</div>
+                                <div class="metric-label">категорий товаров</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="metric-card">
+                                <div class="metric-value">24/7</div>
+                                <div class="metric-label">доступ к каталогу</div>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="metric-card wide">
+                                <div class="metric-value">Надежный выбор</div>
+                                <div class="metric-label">товары для строительства, ремонта и комплексного снабжения объектов</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container py-5">
+    <div class="row g-4 text-center">
+        <div class="col-md-4"><div class="feature-box"><h3>Актуальные остатки</h3><p>Контроль складских запасов и защита от заказа сверх наличия.</p></div></div>
+        <div class="col-md-4"><div class="feature-box"><h3>Удобный каталог</h3><p>Поиск, фильтрация, сортировка и SEO-friendly URL для товаров и категорий.</p></div></div>
+        <div class="col-md-4"><div class="feature-box"><h3>Личный кабинет</h3><p>Регистрация, профиль пользователя и история оформленных заказов.</p></div></div>
+    </div>
+</section>
+
+<section class="container pb-5">
+    <div class="section-header d-flex justify-content-between align-items-end mb-4">
+        <div>
+            <span class="eyebrow">Популярные категории</span>
+            <h2 class="h1 mt-2">Основные направления каталога</h2>
+        </div>
+        <a href="{% url 'catalog:product_list' %}" class="text-decoration-none">Смотреть весь каталог</a>
+    </div>
+    <div class="row g-4">
+        {% for category in featured_categories %}
+            <div class="col-md-6 col-lg-3">
+                <a href="{{ category.get_absolute_url }}" class="category-tile d-block h-100 text-decoration-none">
+                    <div class="small text-uppercase text-muted">Категория</div>
+                    <h3 class="h5 mt-3">{{ category.name }}</h3>
+                    <p class="text-muted mb-0">{{ category.description|truncatechars:110 }}</p>
+                </a>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="container pb-5">
+    <div class="section-header mb-4">
+        <span class="eyebrow">Новые товары</span>
+        <h2 class="h1 mt-2">Недавние позиции в каталоге</h2>
+    </div>
+    <div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-4">
+        {% for product in new_products %}
+            {% include "includes/product_card.html" %}
+        {% empty %}
+            <p>Товары пока не добавлены.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="why-us-section py-5">
+    <div class="container">
+        <div class="row g-4 align-items-center">
+            <div class="col-lg-6">
+                <span class="eyebrow">Почему выбирают нас</span>
+                <h2 class="h1 mt-2">Удобный сервис для строительных закупок</h2>
+                <p class="text-muted">В одном месте собраны товары для строительства, отделки, электромонтажа и сантехнических работ с удобным оформлением заказа.</p>
+            </div>
+            <div class="col-lg-6">
+                <div class="row g-3">
+                    <div class="col-sm-6"><div class="adv-card">Широкий ассортимент</div></div>
+                    <div class="col-sm-6"><div class="adv-card">Быстрый заказ</div></div>
+                    <div class="col-sm-6"><div class="adv-card">Актуальные цены</div></div>
+                    <div class="col-sm-6"><div class="adv-card">Понятная навигация</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

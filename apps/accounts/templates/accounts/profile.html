@@ -1,0 +1,46 @@
+﻿{% extends "base.html" %}
+{% block title %}Профиль | {{ site_name }}{% endblock %}
+{% block content %}
+<section class="container py-5">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+            <span class="eyebrow">Личный кабинет</span>
+            <h1 class="h2 mt-2 mb-0">{{ request.user.get_full_name|default:request.user.username }}</h1>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="{% url 'accounts:profile_edit' %}" class="btn btn-outline-dark">Редактировать профиль</a>
+            <a href="{% url 'accounts:logout' %}" class="btn btn-dark">Выйти</a>
+        </div>
+    </div>
+    <div class="row g-4">
+        <div class="col-lg-4">
+            <div class="profile-card h-100">
+                <p><strong>Логин:</strong> {{ request.user.username }}</p>
+                <p><strong>Email:</strong> {{ request.user.email }}</p>
+                <p><strong>Телефон:</strong> {{ request.user.profile.phone|default:"не указан" }}</p>
+                <p><strong>Город:</strong> {{ request.user.profile.city|default:"не указан" }}</p>
+                <p class="mb-0"><strong>Адрес:</strong> {{ request.user.profile.address|default:"не указан" }}</p>
+            </div>
+        </div>
+        <div class="col-lg-8">
+            <div class="profile-card h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h2 class="h4 mb-0">Последние заказы</h2>
+                    <a href="{% url 'orders:history' %}">Все заказы</a>
+                </div>
+                {% for order in recent_orders %}
+                    <div class="border-bottom py-3">
+                        <div class="d-flex justify-content-between flex-wrap gap-2">
+                            <strong>Заказ #{{ order.id }}</strong>
+                            <span class="badge text-bg-secondary">{{ order.get_status_display }}</span>
+                        </div>
+                        <div class="text-muted">{{ order.created_at|date:"d.m.Y H:i" }} • {{ order.total_amount }} ₽</div>
+                    </div>
+                {% empty %}
+                    <p class="text-muted mb-0">У вас пока нет оформленных заказов.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

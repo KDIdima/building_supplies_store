@@ -1,0 +1,52 @@
+﻿{% extends "base.html" %}
+{% block title %}{{ product.name }} | {{ site_name }}{% endblock %}
+{% block content %}
+<section class="container py-5">
+    <div class="row g-5">
+        <div class="col-lg-6">
+            <div class="product-visual d-flex align-items-center justify-content-center">
+                <div>
+                    <div class="small text-uppercase text-muted mb-2">{{ product.category.name }}</div>
+                    <h1 class="display-6 fw-bold">{{ product.name }}</h1>
+                    <p class="lead text-muted">{{ product.short_description }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="product-summary">
+                <div class="price-detail">{{ product.price }} ₽</div>
+                <p class="mt-3">{{ product.description }}</p>
+                <div class="row g-3 mb-4">
+                    <div class="col-sm-6"><strong>Артикул:</strong> {{ product.sku }}</div>
+                    <div class="col-sm-6"><strong>Бренд:</strong> {{ product.brand }}</div>
+                    <div class="col-sm-6"><strong>Единица:</strong> {{ product.unit }}</div>
+                    <div class="col-sm-6"><strong>На складе:</strong> {{ product.stock_quantity }}</div>
+                </div>
+                <form method="post" action="{% url 'cart:add' product.id %}" class="row g-3 align-items-end">
+                    {% csrf_token %}
+                    <div class="col-sm-4">
+                        <label class="form-label" for="{{ cart_form.quantity.id_for_label }}">Количество</label>
+                        {{ cart_form.quantity }}
+                    </div>
+                    <div class="col-sm-8 d-grid">
+                        <button class="btn btn-dark btn-lg" type="submit" {% if product.stock_quantity == 0 %}disabled{% endif %}>Добавить в корзину</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container pb-5">
+    <div class="section-header mb-4">
+        <h2 class="h3">Похожие товары</h2>
+    </div>
+    <div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-4">
+        {% for product in related_products %}
+            {% include "includes/product_card.html" %}
+        {% empty %}
+            <p class="text-muted">Похожие товары пока отсутствуют.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
